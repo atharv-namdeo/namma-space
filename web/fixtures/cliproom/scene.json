@@ -1,0 +1,80 @@
+{
+ "id": "cliproom",
+ "name": "Room A",
+ "splat": "../../scenes/cliproom/scene.ply",
+ "toWorld": [
+  3.5,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  -3.460591,
+  -0.523745,
+  0.75077,
+  0.0,
+  0.523745,
+  -3.460591,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0
+ ],
+ "bounds": {
+  "min": [
+   -8.491,
+   -1.201,
+   -30.746
+  ],
+  "max": [
+   5.678,
+   8.817,
+   -2.573
+  ]
+ },
+ "floorY": 0.0,
+ "spawn": {
+  "position": [
+   0.0,
+   1.6,
+   0.0
+  ],
+  "yaw": -0.0
+ },
+ "metric": false,
+ "source": "monomap clip1 + Brush 6000 steps (fixture toWorld: RANSAC floor, scale guessed)",
+ "refinements": [
+  {
+   "id": "r1",
+   "region": {
+    "min": [
+     -7.0,
+     0.0,
+     -28.0
+    ],
+    "max": [
+     -4.5,
+     2.4,
+     -25.5
+    ]
+   },
+   "date": "2026-10-20"
+  },
+  {
+   "id": "r2",
+   "region": {
+    "min": [
+     1.5,
+     0.0,
+     -2.5
+    ],
+    "max": [
+     3.7,
+     2.0,
+     0.0
+    ]
+   },
+   "date": "2026-10-22"
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "name": "Demo building (fixture)",
+ "floors": [
+  {
+   "id": "G",
+   "name": "Ground",
+   "elevation": 0.0
+  }
+ ],
+ "spaces": [
+  {
+   "id": "hall",
+   "kind": "hallway",
+   "name": "Main hallway",
+   "floor": "G",
+   "sceneId": null,
+   "polygon": [
+    [
+     -16.5,
+     1.5
+    ],
+    [
+     16.0,
+     1.5
+    ],
+    [
+     16.0,
+     4.5
+    ],
+    [
+     -16.5,
+     4.5
+    ]
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "room-a",
+   "kind": "room",
+   "name": "Room A",
+   "floor": "G",
+   "sceneId": "cliproom",
+   "polygon": [
+    [
+     -7.5,
+     -29.0
+    ],
+    [
+     4.0,
+     -29.0
+    ],
+    [
+     4.0,
+     1.5
+    ],
+    [
+     -7.5,
+     1.5
+    ]
+   ],
+   "status": "scanned"
+  },
+  {
+   "id": "room-b",
+   "kind": "room",
+   "name": "Room B",
+   "floor": "G",
+   "sceneId": null,
+   "polygon": [
+    [
+     4.0,
+     -7.5
+    ],
+    [
+     12.0,
+     -7.5
+    ],
+    [
+     12.0,
+     1.5
+    ],
+    [
+     4.0,
+     1.5
+    ]
+   ],
+   "status": "planned"
+  },
+  {
+   "id": "room-c",
+   "kind": "room",
+   "name": "Room C",
+   "floor": "G",
+   "sceneId": null,
+   "polygon": [
+    [
+     -8.5,
+     4.5
+    ],
+    [
+     -0.5,
+     4.5
+    ],
+    [
+     -0.5,
+     11.5
+    ],
+    [
+     -8.5,
+     11.5
+    ]
+   ],
+   "status": "planned"
+  }
+ ],
+ "doors": [
+  {
+   "id": "d1",
+   "between": [
+    "hall",
+    "room-a"
+   ],
+   "position": [
+    0.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "d2",
+   "between": [
+    "hall",
+    "room-b"
+   ],
+   "position": [
+    8.0,
+    0.0,
+    1.5
+   ]
+  },
+  {
+   "id": "d3",
+   "between": [
+    "hall",
+    "room-c"
+   ],
+   "position": [
+    -4.5,
+    0.0,
+    4.5
+   ]
+  }
+ ],
+ "scenes": {
+  "cliproom": "fixtures/cliproom/scene.json"
+ }
+}

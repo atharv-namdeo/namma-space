@@ -1,0 +1,13 @@
+{
+  "name": "namma-space",
+  "private": true,
+  "description": "Namma Space: phone video to a navigable, labelled 3D digital twin. The web app in web/ is a static site with no build step; this file only holds dev/test tooling.",
+  "type": "module",
+  "scripts": {
+    "serve": "python -m http.server 8080 --directory web",
+    "test:web": "playwright test -c tests/web/playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0"
+  }
+}
