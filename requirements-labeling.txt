@@ -1,0 +1,13 @@
+# Stage 3 (pipeline/labeling). Lift / associate / reproject need only numpy + opencv.
+numpy>=1.24
+opencv-python>=4.8
+# Detection, torch path (CPU is fine, ~4-5 s/frame on a 12-thread laptop):
+torch>=2.1
+transformers>=4.40
+# Detection, torch-free path (after export_onnx on a machine with torch):
+onnxruntime>=1.17
+tokenizers>=0.15        # only for the exported text encoder (custom vocabularies)
+# Optional LLM descriptions (run --describe):
+# anthropic
+# Tests:
+pytest

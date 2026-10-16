@@ -1,0 +1,95 @@
+# Indoor / campus / venue vocabulary for open-vocabulary detection.
+# One class per line:  label | category | interact | prompt; prompt; ...
+#   label     canonical name written to labels.json
+#   category  coarse group (furniture, electronics, fixture, safety, ...)
+#   interact  default VR interaction: toggle | grab | info | ignore
+#             ("ignore" = suppressor class: detected so it can win the patch, never output)
+#   prompts   text queries; their CLIP embeddings are averaged. Empty -> "a photo of a <label>".
+# Optional 5th field: per-class score threshold override (e.g. 0.30).
+# Labels sharing a synonym group (see SYNONYMS in vocab.py) merge across views.
+
+# --- structure / fixtures ---
+door              | structure   | toggle | a door; a doorway; a closed door
+window            | structure   | toggle | a window; a glass window; a window with frame
+staircase         | structure   | info   | a staircase; stairs
+pillar            | structure   | info   | a pillar; a column                                    | 0.35
+ceiling fan       | fixture     | toggle | a ceiling fan; an electric ceiling fan
+wall fan          | fixture     | toggle | a wall mounted fan; a pedestal fan
+ceiling light     | fixture     | toggle | a ceiling light; a recessed ceiling light panel; an led downlight
+lamp              | fixture     | toggle | a lamp; a desk lamp; a floor lamp
+tube light        | fixture     | toggle | a tube light; a fluorescent tube light
+ac unit           | appliance   | toggle | an air conditioner; a split ac unit; a wall mounted air conditioner
+switchboard       | fixture     | toggle | an electrical switchboard; a wall switch panel; a power socket board
+power strip       | electronics | grab   | a power strip; an extension board; a power extension cord
+sink              | plumbing    | info   | a sink; a wash basin; a wall mounted wash basin
+tap               | plumbing    | toggle | a water tap; a faucet
+mirror            | decor       | info   | a mirror
+water dispenser   | appliance   | info   | a water dispenser; a water cooler
+
+# --- furniture ---
+chair             | furniture   | info   | a chair; a plastic chair; an office chair
+stool             | furniture   | info   | a stool
+bench             | furniture   | info   | a bench
+sofa              | furniture   | info   | a sofa; a couch
+table             | furniture   | info   | a table; a work table
+desk              | furniture   | info   | a desk; a computer desk
+bed               | furniture   | info   | a bed
+shelf             | storage     | info   | a shelf; a wall shelf; a bookshelf
+cabinet           | storage     | info   | a cabinet; a cupboard; a filing cabinet
+locker            | storage     | info   | a locker; a steel almirah
+drawer unit       | storage     | info   | a chest of drawers; a drawer unit
+podium            | furniture   | info   | a podium; a lectern
+
+# --- electronics / teaching ---
+monitor           | electronics | info   | a computer monitor; a display screen
+laptop            | electronics | grab   | a laptop; an open laptop computer
+computer          | electronics | info   | a desktop computer; a cpu tower
+keyboard          | electronics | grab   | a computer keyboard
+mouse             | electronics | grab   | a computer mouse
+tv                | electronics | toggle | a television; a tv screen
+projector         | electronics | toggle | a projector; a ceiling mounted projector
+projector screen  | electronics | info   | a projector screen; a projection screen
+whiteboard        | electronics | info   | a whiteboard; a white board
+blackboard        | electronics | info   | a blackboard; a chalkboard
+printer           | electronics | info   | a printer
+speaker           | electronics | toggle | a loudspeaker; a speaker box
+router            | electronics | info   | a wifi router; a network router
+cctv camera       | electronics | info   | a cctv camera; a security camera
+phone             | electronics | grab   | a mobile phone; a smartphone
+robot             | electronics | info   | a robot; a small wheeled robot; a robot kit
+
+# --- safety / signage ---
+fire extinguisher | safety      | grab   | a fire extinguisher; a red fire extinguisher
+exit sign         | safety      | info   | an exit sign; an emergency exit sign
+first aid kit     | safety      | grab   | a first aid kit
+smoke detector    | safety      | info   | a smoke detector
+notice board      | signage     | info   | a notice board; a bulletin board
+sign              | signage     | info   | a sign board; a name plate sign
+clock             | decor       | info   | a wall clock; a clock
+
+# --- decor ---
+painting          | decor       | info   | a painting; a framed picture; a poster on the wall
+plant             | decor       | grab   | a potted plant; a plant
+curtain           | decor       | info   | a curtain; window curtains
+
+# --- portable things ---
+backpack          | personal    | grab   | a backpack; a school bag
+bag               | personal    | grab   | a handbag; a bag; a shopping bag
+suitcase          | personal    | grab   | a suitcase; a trolley bag
+bottle            | personal    | grab   | a water bottle; a bottle
+cup               | personal    | grab   | a cup; a mug
+book              | personal    | grab   | a book; a notebook
+helmet            | personal    | grab   | a helmet
+umbrella          | personal    | grab   | an umbrella
+box               | storage     | grab   | a cardboard box; a carton box
+toolbox           | storage     | grab   | a toolbox; a tool box
+bin               | fixture     | grab   | a dustbin; a trash can; a waste bin
+bucket            | fixture     | grab   | a bucket
+broom             | fixture     | grab   | a broom
+shoes             | personal    | grab   | a pair of shoes; shoes on the floor
+
+# --- suppressors (never output) ---
+person            | people      | ignore | a person; a man standing; a student
+wall              | structure   | ignore | a corrugated metal wall; a plain wall
+floor             | structure   | ignore | a floor; a concrete floor
+ceiling           | structure   | ignore | a ceiling

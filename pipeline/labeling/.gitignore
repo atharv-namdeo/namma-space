@@ -1,0 +1,4 @@
+# Stage 3 caches: big ONNX exports and scratch stay local
+cache/scratch/
+cache/*.onnx
+cache/*.onnx.data

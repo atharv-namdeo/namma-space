@@ -1,0 +1,402 @@
+{
+ "sceneId": "cliproom",
+ "model": "fixture (hand boxes lifted with sample depth)",
+ "objects": [
+  {
+   "id": "obj-001",
+   "label": "robot rover",
+   "category": "robot",
+   "score": 0.77,
+   "center": [
+    -0.198,
+    0.088,
+    -2.214
+   ],
+   "bbox": {
+    "min": [
+     -0.237,
+     0.0,
+     -2.285
+    ],
+    "max": [
+     -0.16,
+     0.176,
+     -2.142
+    ]
+   },
+   "views": [
+    0,
+    1,
+    2
+   ],
+   "thumbnail": "thumbs/obj-001.jpg",
+   "interact": {
+    "type": "grab",
+    "description": "Six-wheel rover prototype parked on the floor. Grab its proxy box in VR to move it."
+   }
+  },
+  {
+   "id": "obj-002",
+   "label": "laptop",
+   "category": "electronics",
+   "score": 0.58,
+   "center": [
+    -1.425,
+    0.11,
+    -3.756
+   ],
+   "bbox": {
+    "min": [
+     -1.738,
+     0.0,
+     -4.43
+    ],
+    "max": [
+     -1.112,
+     0.22,
+     -3.082
+    ]
+   },
+   "views": [
+    0,
+    1,
+    2
+   ],
+   "thumbnail": "thumbs/obj-002.jpg",
+   "interact": {
+    "type": "info",
+    "description": "Laptop on the left workbench, used for flashing the rover's ESP32."
+   }
+  },
+  {
+   "id": "obj-003",
+   "label": "backpack",
+   "category": "bag",
+   "score": 0.47,
+   "center": [
+    -0.958,
+    0.053,
+    -2.609
+   ],
+   "bbox": {
+    "min": [
+     -1.052,
+     0.0,
+     -2.732
+    ],
+    "max": [
+     -0.864,
+     0.105,
+     -2.486
+    ]
+   },
+   "views": [
+    0,
+    1,
+    2
+   ],
+   "thumbnail": "thumbs/obj-003.jpg",
+   "interact": {
+    "type": "grab",
+    "description": "Black backpack left under the left workbench."
+   }
+  },
+  {
+   "id": "obj-004",
+   "label": "ceiling fan",
+   "category": "fixture",
+   "score": 0.46,
+   "center": [
+    -1.182,
+    1.918,
+    -11.704
+   ],
+   "bbox": {
+    "min": [
+     -1.803,
+     1.493,
+     -13.486
+    ],
+    "max": [
+     -0.562,
+     2.344,
+     -9.922
+    ]
+   },
+   "views": [
+    0,
+    1,
+    2
+   ],
+   "thumbnail": "thumbs/obj-004.jpg",
+   "interact": {
+    "type": "toggle",
+    "description": "Ceiling fan near the entrance. Toggle to mark it on or off in the twin."
+   }
+  },
+  {
+   "id": "obj-005",
+   "label": "ceiling light",
+   "category": "light",
+   "score": 0.86,
+   "center": [
+    -2.764,
+    2.145,
+    -14.346
+   ],
+   "bbox": {
+    "min": [
+     -3.357,
+     1.803,
+     -16.947
+    ],
+    "max": [
+     -2.17,
+     2.486,
+     -11.744
+    ]
+   },
+   "views": [
+    0,
+    1,
+    2
+   ],
+   "thumbnail": "thumbs/obj-005.jpg",
+   "interact": {
+    "type": "toggle",
+    "description": "LED panel light. Toggle to mark it on or off."
+   }
+  },
+  {
+   "id": "obj-006",
+   "label": "window",
+   "category": "window",
+   "score": 0.91,
+   "center": [
+    -2.663,
+    0.617,
+    -4.551
+   ],
+   "bbox": {
+    "min": [
+     -2.911,
+     0.292,
+     -4.984
+    ],
+    "max": [
+     -2.415,
+     0.942,
+     -4.118
+    ]
+   },
+   "views": [
+    60,
+    61,
+    62
+   ],
+   "thumbnail": "thumbs/obj-006.jpg",
+   "interact": {
+    "type": "info",
+    "description": "Sliding window on the left wall, faces the parking lot."
+   }
+  },
+  {
+   "id": "obj-007",
+   "label": "workbench",
+   "category": "furniture",
+   "score": 0.75,
+   "center": [
+    -0.632,
+    0.502,
+    -7.069
+   ],
+   "bbox": {
+    "min": [
+     -1.303,
+     0.212,
+     -8.082
+    ],
+    "max": [
+     0.038,
+     0.792,
+     -6.057
+    ]
+   },
+   "views": [
+    60,
+    61,
+    62
+   ],
+   "thumbnail": "thumbs/obj-007.jpg",
+   "interact": {
+    "type": "info",
+    "description": "Shared workbench in the middle of the lab with laptops and tools."
+   }
+  },
+  {
+   "id": "obj-008",
+   "label": "plastic chair",
+   "category": "furniture",
+   "score": 0.81,
+   "center": [
+    -0.645,
+    0.778,
+    -10.771
+   ],
+   "bbox": {
+    "min": [
+     -0.88,
+     0.45,
+     -11.94
+    ],
+    "max": [
+     -0.409,
+     1.107,
+     -9.601
+    ]
+   },
+   "views": [
+    60,
+    61,
+    62
+   ],
+   "thumbnail": "thumbs/obj-008.jpg",
+   "interact": {
+    "type": "grab",
+    "description": "Stackable plastic chair."
+   }
+  },
+  {
+   "id": "obj-009",
+   "label": "cardboard box",
+   "category": "storage",
+   "score": 0.72,
+   "center": [
+    -2.587,
+    0.205,
+    -5.54
+   ],
+   "bbox": {
+    "min": [
+     -2.758,
+     0.12,
+     -5.828
+    ],
+    "max": [
+     -2.416,
+     0.29,
+     -5.253
+    ]
+   },
+   "views": [
+    120,
+    121,
+    122
+   ],
+   "thumbnail": "thumbs/obj-009.jpg",
+   "interact": {
+    "type": "grab",
+    "description": "Open cardboard box with spare parts."
+   }
+  },
+  {
+   "id": "obj-010",
+   "label": "wash basin",
+   "category": "plumbing",
+   "score": 0.92,
+   "center": [
+    -4.522,
+    1.369,
+    -9.718
+   ],
+   "bbox": {
+    "min": [
+     -5.084,
+     1.18,
+     -10.232
+    ],
+    "max": [
+     -3.959,
+     1.559,
+     -9.203
+    ]
+   },
+   "views": [
+    200,
+    201,
+    202
+   ],
+   "thumbnail": "thumbs/obj-010.jpg",
+   "interact": {
+    "type": "info",
+    "description": "Wash basin on the far wall with a tap above it."
+   }
+  },
+  {
+   "id": "obj-011",
+   "label": "power socket",
+   "category": "electrical",
+   "score": 0.86,
+   "center": [
+    -2.205,
+    1.565,
+    -9.209
+   ],
+   "bbox": {
+    "min": [
+     -2.336,
+     1.508,
+     -9.395
+    ],
+    "max": [
+     -2.074,
+     1.623,
+     -9.024
+    ]
+   },
+   "views": [
+    200,
+    201,
+    202
+   ],
+   "thumbnail": "thumbs/obj-011.jpg",
+   "interact": {
+    "type": "toggle",
+    "description": "Switchboard with three sockets. Toggle to mark the circuit live or off."
+   }
+  },
+  {
+   "id": "obj-012",
+   "label": "door",
+   "category": "door",
+   "score": 0.45,
+   "center": [
+    -3.139,
+    1.227,
+    -8.594
+   ],
+   "bbox": {
+    "min": [
+     -3.55,
+     0.689,
+     -9.623
+    ],
+    "max": [
+     -2.728,
+     1.764,
+     -7.565
+    ]
+   },
+   "views": [
+    60,
+    61,
+    62
+   ],
+   "thumbnail": "thumbs/obj-012.jpg",
+   "interact": {
+    "type": "toggle",
+    "description": "Side door on the left wall. Toggle to mark it open or closed."
+   }
+  }
+ ]
+}
