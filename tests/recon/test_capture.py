@@ -135,3 +135,34 @@ def test_existing_capture_fusion_is_not_in_place(tmp_path):
     ingest.main([cap, "--out", out, "--range-csv", str(tmp_path / "r.csv")])
     assert open(cm.depth_path(cap, "00000.jpg"), "rb").read() == before
     assert abs(cm.load_meta(out)["scale"] - 2.0) < 0.02
+
+
+def test_run_all_end_to_end_from_video_without_torch_or_brush(tmp_path):
+    """End-to-end video -> 3DGS scene.ply + scene.json + navgrid.json without torch/Brush."""
+    from pipeline import run_all
+    names = cm.frame_names(SAMPLE)
+    vid = str(tmp_path / "room_walk.avi")
+    vw = cv2.VideoWriter(vid, cv2.VideoWriter_fourcc(*"MJPG"), 10, (320, 180))
+    for i in range(15):
+        img = cv2.imread(os.path.join(SAMPLE, "rgb", names[i * 3]))
+        vw.write(cv2.resize(img, (320, 180)))
+    vw.release()
+
+    scenes_dir = str(tmp_path / "scenes")
+    res = run_all.run_pipeline(
+        input_path=vid,
+        scene_id="vidroom",
+        name="Uploaded Video Room",
+        scenes_dir=scenes_dir,
+        work_dir=str(tmp_path / "work"),
+        trainer="direct",
+        fps=5.0,
+        max_frames=10,
+        run_labeling=False,
+    )
+    assert os.path.exists(res["splatPath"])
+    assert os.path.exists(res["sceneJsonPath"])
+    assert os.path.exists(res["navgridPath"])
+    ply = plyio.read_ply(res["splatPath"])
+    assert len(ply) > 500
+

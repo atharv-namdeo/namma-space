@@ -64,7 +64,7 @@ def main(argv=None):
                    help="drop frames sharper than < this x rolling median")
     g.add_argument("--size", type=int, default=640, help="longest side, px")
     g.add_argument("--max-frames", type=int, default=0)
-    g.add_argument("--poses", choices=["monomap", "none"], default="monomap",
+    g.add_argument("--poses", choices=["monomap", "opencv", "none"], default="monomap",
                    help="monomap = Depth Anything + RGB-D odometry (needs torch+open3d)")
     g.add_argument("--f-rel", type=float, default=0.85, help="fx = f_rel * width if unknown")
     g.add_argument("--depth-model", default=None,

@@ -127,7 +127,7 @@ def main(argv=None):
     ap.add_argument("capture")
     ap.add_argument("--id", required=True, help="scene id -> web/scenes/<id>/")
     ap.add_argument("--name", help="display name (default: keep existing / id)")
-    ap.add_argument("--trainer", choices=["brush", "gsplat", "none"], default="brush")
+    ap.add_argument("--trainer", choices=["brush", "direct", "gsplat", "none"], default="brush")
     ap.add_argument("--ply", help="existing splat for --trainer none")
     ap.add_argument("--steps", type=int, default=6000)
     ap.add_argument("--brush-exe")
