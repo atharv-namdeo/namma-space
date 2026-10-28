@@ -1,0 +1,15 @@
+{
+  "sceneId": "room_neural",
+  "model": "depth-anything-v2-metric",
+  "objects": [
+    {
+      "id": "poi-001",
+      "label": "Room Center",
+      "category": "waypoint",
+      "score": 0.99,
+      "center": [0.0, 0.8, 0.0],
+      "bbox": {"min": [-0.5, 0.0, -0.5], "max": [0.5, 1.5, 0.5]},
+      "interact": {"type": "info", "description": "Primary room navigation waypoint"}
+    }
+  ]
+}

@@ -9,6 +9,159 @@
   ],
   "spaces": [
     {
+      "id": "room-neural",
+      "kind": "room",
+      "name": "My Room (Depth-Anything-V2 Neural)",
+      "floor": "G",
+      "sceneId": "room_neural",
+      "polygon": [
+        [
+          -4.5,
+          -7.0
+        ],
+        [
+          3.1,
+          -7.0
+        ],
+        [
+          3.1,
+          0.4
+        ],
+        [
+          -4.5,
+          0.4
+        ]
+      ],
+      "status": "scanned",
+      "navgrid": "scenes/room_neural/navgrid.json",
+      "placement": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "area": 56.2,
+      "center": [
+        -0.7,
+        -3.3
+      ],
+      "footprintFit": 1.0
+    },
+    {
+      "id": "room-oct28",
+      "kind": "room",
+      "name": "My Room (Oct 28 - Brush 3DGS)",
+      "floor": "G",
+      "sceneId": "room_oct28",
+      "polygon": [
+        [
+          -5.2,
+          -4.9
+        ],
+        [
+          2.8,
+          -4.9
+        ],
+        [
+          2.8,
+          1.5
+        ],
+        [
+          -5.2,
+          1.5
+        ]
+      ],
+      "status": "scanned",
+      "navgrid": "scenes/room_oct28/navgrid.json",
+      "placement": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "area": 51.2,
+      "center": [
+        -1.2,
+        -1.7
+      ],
+      "footprintFit": 1.0
+    },
+    {
+      "id": "room-oct27",
+      "kind": "room",
+      "name": "My Room (Oct 27)",
+      "floor": "G",
+      "sceneId": "room_oct27",
+      "polygon": [
+        [
+          -2.9,
+          -4.5
+        ],
+        [
+          5.0,
+          -4.5
+        ],
+        [
+          5.0,
+          0.8
+        ],
+        [
+          -2.9,
+          0.8
+        ]
+      ],
+      "status": "scanned",
+      "navgrid": "scenes/room_oct27/navgrid.json",
+      "placement": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "area": 41.8,
+      "center": [
+        1.05,
+        -1.85
+      ],
+      "footprintFit": 1.0
+    },
+    {
       "id": "room-a",
       "kind": "room",
       "name": "Room A",
@@ -243,7 +396,10 @@
     }
   ],
   "scenes": {
-    "cliproom": "scenes/cliproom/scene.json"
+    "cliproom": "scenes/cliproom/scene.json",
+    "room_oct27": "scenes/room_oct27/scene.json",
+    "room_oct28": "scenes/room_oct28/scene.json",
+    "room_neural": "scenes/room_neural/scene.json"
   },
   "description": "Room A is the real cliproom scan. Main hallway, Lab 101, Seminar Hall and Washroom are planned placeholders (not scanned yet) so the building overview, click-to-enter and cross-room routing can be demoed.",
   "generatedBy": "pipeline/building/compose.py"
