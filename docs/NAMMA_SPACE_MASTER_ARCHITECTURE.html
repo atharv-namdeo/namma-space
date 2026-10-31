@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Namma Space - Master Architecture Specification</title>
+
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 16mm 14mm;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+    @bottom-left {
+      content: "IIT Bombay Techfest 2026-27 · Namma Space · CRA003";
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.45;
+    font-size: 9.5pt;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    font-size: 19pt;
+    color: #0f172a;
+    margin-top: 0;
+    margin-bottom: 4px;
+    font-weight: 800;
+    border-bottom: 2.5px solid #2563eb;
+    padding-bottom: 6px;
+  }
+  h2 {
+    font-size: 13pt;
+    color: #1e3a8a;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: 700;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.5pt;
+    color: #0f172a;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-weight: 700;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+  }
+  ul, ol {
+    margin: 0 0 8px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+  th, td {
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  .header-meta {
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    border-left: 4px solid #2563eb;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+  }
+  .alert-box {
+    background: #eff6ff;
+    border-left: 3.5px solid #3b82f6;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin: 8px 0;
+    font-size: 8.5pt;
+  }
+  .alert-success {
+    background: #ecfdf5;
+    border-left-color: #10b981;
+  }
+  .diagram-box {
+    margin: 10px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .diagram-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 7.5pt;
+    overflow-x: auto;
+    margin: 6px 0;
+  }
+  pre code {
+    background: transparent;
+    color: #f8fafc;
+    padding: 0;
+  }
+  .page-break {
+    page-break-after: always;
+  }
+  .math {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+</style>
+
+</head>
+<body>
+<h1>NAMMA SPACE: Intelligent Spatial Engine &amp; Photorealistic 3D Digital Twin Architecture</h1>
+<p><strong>IIT Bombay Techfest 2026–27 · Intelligent Spatial Engine Challenge</strong><br />
+<em>Document Version: 1.0 (Master Technical Specification &amp; Living Architecture Document)</em></p>
+<hr />
+<h2>1. Executive Summary &amp; Competition Objectives</h2>
+<div class="diagram-box">
+  <div class="diagram-title">Figure 1: End-to-End Hybrid System Architecture (Dual-Stream Pipeline)</div>
+  <svg viewBox="0 0 850 280" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1;">
+    <!-- Defs for arrows and gradients -->
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+      </marker>
+      <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+      <linearGradient id="gPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#6d28d9"/></linearGradient>
+      <linearGradient id="gEmerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+      <linearGradient id="gAmber" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+      <linearGradient id="gSlate" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+    </defs>
+
+    <!-- Stage 1: Capture -->
+    <rect x="20" y="30" width="140" height="220" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="20" y="30" width="140" height="32" rx="8" fill="url(#gSlate)"/>
+    <text x="90" y="52" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Stage 1: Ingestion</text>
+    <rect x="30" y="75" width="120" height="42" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="90" y="93" font-size="10" font-weight="600" text-anchor="middle" fill="#1e293b">Phone Video</text>
+    <text x="90" y="106" font-size="9" text-anchor="middle" fill="#64748b">1080p/4K 60fps</text>
+    <rect x="30" y="125" width="120" height="42" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="90" y="143" font-size="10" font-weight="600" text-anchor="middle" fill="#1e293b">Blur Filter</text>
+    <text x="90" y="156" font-size="9" text-anchor="middle" fill="#64748b">Laplacian Var &gt; 100</text>
+    <rect x="30" y="175" width="120" height="42" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="90" y="193" font-size="10" font-weight="600" text-anchor="middle" fill="#1e293b">PoseCam / ARCore</text>
+    <text x="90" y="206" font-size="9" text-anchor="middle" fill="#64748b">Synced 6-DoF + IMU</text>
+
+    <!-- Connector S1 -> S2 -->
+    <path d="M 160 140 L 195 90" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M 160 140 L 195 190" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Stage 2: Dual Stream -->
+    <!-- Top: Visual Stream -->
+    <rect x="200" y="55" width="180" height="75" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="290" y="78" fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle">Visual Stream (3DGS)</text>
+    <text x="290" y="96" font-size="9.5" text-anchor="middle" fill="#1e293b">Brush wgpu (Vulkan/DX12)</text>
+    <text x="290" y="112" font-size="8.5" text-anchor="middle" fill="#64748b">200k Radiance Gaussians (scene.ply)</text>
+
+    <!-- Bottom: Geometric Stream -->
+    <rect x="200" y="150" width="180" height="75" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="290" y="173" fill="#047857" font-size="11" font-weight="bold" text-anchor="middle">Geometric Stream (TSDF)</text>
+    <text x="290" y="191" font-size="9.5" text-anchor="middle" fill="#1e293b">Depth-Anything-V2 Metric Indoor</text>
+    <text x="290" y="207" font-size="8.5" text-anchor="middle" fill="#64748b">Watertight Surface (Open3D TSDF)</text>
+
+    <!-- Connector S2 -> S3 -->
+    <path d="M 380 92 L 420 92" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M 380 187 L 420 187" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Stage 3: Spatial Discretization -->
+    <rect x="425" y="40" width="180" height="200" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="425" y="40" width="180" height="30" rx="8" fill="url(#gPurple)"/>
+    <text x="515" y="60" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Stage 3: Discretization</text>
+    <rect x="435" y="80" width="160" height="40" rx="4" fill="#faf5ff" stroke="#d8b4fe"/>
+    <text x="515" y="96" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#581c87">Floor RANSAC Alignment</text>
+    <text x="515" y="110" font-size="8.5" text-anchor="middle" fill="#64748b">Gravity Align: Floor y = 0.0m</text>
+    <rect x="435" y="130" width="160" height="45" rx="4" fill="#faf5ff" stroke="#d8b4fe"/>
+    <text x="515" y="146" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#581c87">3D OctoMap (.bt)</text>
+    <text x="515" y="160" font-size="8.5" text-anchor="middle" fill="#64748b">Probabilistic 3D Voxel Octree</text>
+    <rect x="435" y="185" width="160" height="45" rx="4" fill="#faf5ff" stroke="#d8b4fe"/>
+    <text x="515" y="201" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#581c87">2D Navgrid (Costmap)</text>
+    <text x="515" y="215" font-size="8.5" text-anchor="middle" fill="#64748b">Slice [0.08m, 1.80m] -> RLE JSON</text>
+
+    <!-- Connector S3 -> S4 -->
+    <path d="M 605 140 L 640 140" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- Stage 4: Delivery -->
+    <rect x="645" y="30" width="185" height="220" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="645" y="30" width="185" height="32" rx="8" fill="url(#gEmerald)"/>
+    <text x="737" y="52" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Stage 4: Web &amp; AR</text>
+    <rect x="655" y="75" width="165" height="40" rx="4" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="737" y="93" font-size="10" font-weight="600" text-anchor="middle" fill="#14532d">Photoreal 60 FPS View</text>
+    <text x="737" y="106" font-size="8.5" text-anchor="middle" fill="#64748b">Three.js + GaussianSplats3D</text>
+    <rect x="655" y="125" width="165" height="40" rx="4" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="737" y="143" font-size="10" font-weight="600" text-anchor="middle" fill="#14532d">A* Path Routing</text>
+    <text x="737" y="156" font-size="8.5" text-anchor="middle" fill="#64748b">Non-colliding Catmull-Rom Ribbon</text>
+    <rect x="655" y="175" width="165" height="40" rx="4" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="737" y="193" font-size="10" font-weight="600" text-anchor="middle" fill="#14532d">WebXR On-Site AR</text>
+    <text x="737" y="206" font-size="8.5" text-anchor="middle" fill="#64748b">Live Camera Waypoint Arrows</text>
+  </svg>
+</div>
+
+<p>The <strong>Namma Space</strong> challenge asks for an end-to-end spatial computing engine that converts ordinary smartphone captures of physical indoor spaces into <strong>photorealistic, fully interactive 3D digital twins</strong> accessible in a zero-install web interface. The system replaces outdated static 2D blueprints with an interactive spatial navigation platform featuring <strong>first-person 3D roaming</strong>, <strong>open-vocabulary Point of Interest (POI) search</strong>, <strong>non-colliding walkable route calculation</strong>, and <strong>on-site Augmented Reality (AR) camera guidance</strong>.</p>
+<pre><code>[ Smartphone Capture ] ──&gt; [ Hybrid Visual &amp; Geometric Engine ] ──&gt; [ Zero-Install Web &amp; AR Twin ]
+  - Monocular Video          - 3D Gaussian Splats (Visuals)           - Desktop WASD / Mobile Joysticks
+  - ARCore / PoseCam IMU     - TSDF Volume Fusion (Planes)            - A* Non-Colliding Navigation
+  - Depth-Anything-V2        - 3D OctoMap &amp; 2D Occupancy Grid         - POI Spatial Search &amp; AR Arrow
+</code></pre>
+<h3>Evaluation Matrix &amp; Deliverables</h3>
+<ul>
+<li><strong>Round 1 (Due 31st Oct 2026)</strong>: Capture SOP, 3D Model Building (High fidelity), Web Viewer Free-Roaming (WASD + Joysticks, 60 FPS), 5-Page Technical Abstract PDF, 3–5 min Demo Video.</li>
+<li><strong>Round 2 (Due 30th Nov 2026)</strong>: Semantic POI Labeling, Spatial Search UI, Obstacle-Aware Pathfinding &amp; Navigation.</li>
+<li><strong>Round 3 (16–17th Dec 2026 @ IIT Bombay)</strong>: On-Site Venue Capture (Lecture Hall Complex - LHC), Fast-Turnaround Processing, Live Pitch, and <strong>Mobile AR Live Guidance</strong> (Juspay Hiring Incentive).</li>
+</ul>
+<hr />
+<h2>2. End-to-End System Architecture</h2>
+<p>To guarantee both <strong>photorealistic visuals</strong> (no rubbery textures) and <strong>watertight collision geometry</strong> (no phantom floaters or wall-clipping), the architecture splits data processing into two concurrent pipelines synchronized by a common metric coordinate frame:</p>
+<pre><code class="language-mermaid">flowchart TD
+    subgraph S1[&quot;Stage 1: Capture &amp; Sensor Ingestion&quot;]
+        A[&quot;Smartphone Video (4K/1080p, 30/60fps)&quot;] --&gt; B[&quot;Laplacian Variance Filter\n(Blur Rejection)&quot;]
+        A2[&quot;Optional: ARCore / PoseCam\n(6-DoF VIO + IMU + ToF)&quot;] --&gt; C[&quot;Pose Decoupler &amp; Synchronization&quot;]
+        B --&gt; C
+        C --&gt; D[&quot;Depth-Anything-V2 Metric Indoor\n(Scale-consistent metric depth)&quot;]
+        C --&gt; E[&quot;Trajectory Matrix P_c2w (N, 4, 4)\n(OpenCV Camera Frame)&quot;]
+    end
+
+    subgraph S2[&quot;Stage 2: Dual-Stream Reconstruction&quot;]
+        D &amp; E --&gt; F1[&quot;Visual Stream: 3DGS\n(Brush wgpu / COLMAP sparse anchor)&quot;]
+        D &amp; E --&gt; F2[&quot;Geometric Stream: TSDF Volume\n(Open3D ScalableTSDFVolume)&quot;]
+        F1 --&gt; G1[&quot;Photorealistic Radiance Cloud\n(scene.ply - 3D Gaussians)&quot;]
+        F2 --&gt; G2[&quot;Watertight CAD Surface Mesh\n(mesh.obj / map_metric.ply)&quot;]
+    end
+
+    subgraph S3[&quot;Stage 3: Spatial Discretization &amp; Occupancy&quot;]
+        G2 --&gt; H1[&quot;RANSAC Plane Fitting\n(Floor y=0, Ceiling, Walls)&quot;]
+        H1 --&gt; H2[&quot;Volumetric Height Slicing\n(h ∈ [0.08m, 1.80m])&quot;]
+        H2 --&gt; I1[&quot;2D Walkable Occupancy Grid\n(navgrid.json / floormap.pgm)&quot;]
+        H2 --&gt; I2[&quot;3D Probabilistic Octree\n(scene.bt OctoMap)&quot;]
+    end
+
+    subgraph S4[&quot;Stage 4: Semantic Intelligence &amp; POI Tagging&quot;]
+        D &amp; G1 --&gt; J1[&quot;Open-Vocabulary Detector\n(OWLv2 Multi-view Vision-Language)&quot;]
+        J1 --&gt; J2[&quot;3D Bounding Box Clustering\n(labels.json + thumbnails)&quot;]
+    end
+
+    subgraph S5[&quot;Stage 5: Web &amp; Mobile Spatial Twin&quot;]
+        G1 &amp; I1 &amp; I2 &amp; J2 --&gt; K1[&quot;WebGL / WebXR Engine\n(Three.js + GaussianSplats3D)&quot;]
+        K1 --&gt; L1[&quot;Dual On-Screen Joysticks\n(MOVE + LOOK, WASD, Gamepad)&quot;]
+        K1 --&gt; L2[&quot;A* Dynamic Path Router\n(Catmull-Rom Smooth Breadcrumbs)&quot;]
+        K1 --&gt; L3[&quot;Mobile WebXR AR Mode\n(Live Camera Guidance &amp; Arrows)&quot;]
+    end
+</code></pre>
+<hr />
+<h2>3. Standard Operating Procedure (SOP) for Capture</h2>
+<p>A successful digital twin relies on structured data acquisition. The SOP prevents common visual and geometric reconstruction failures (drift, blank wall tracking loss, blurry frames).</p>
+
+<div class="diagram-box">
+  <div class="diagram-title">Figure 2: Standard Operating Procedure (SOP) Perimeter-Loop Acquisition Pattern</div>
+  <svg viewBox="0 0 700 240" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1;">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+      </marker>
+    </defs>
+    <!-- Room Outer Wall -->
+    <rect x="30" y="20" width="640" height="200" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+    <text x="350" y="38" font-size="11" font-weight="bold" fill="#64748b" text-anchor="middle">NORTH WALL (OVERLAPPING SWEEPS)</text>
+    
+    <!-- Central Island Furniture -->
+    <rect x="230" y="75" width="240" height="90" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <text x="350" y="115" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">Central Island / Meeting Table</text>
+    <text x="350" y="132" font-size="9" fill="#64748b" text-anchor="middle">(Requires 360° Inward Orbit)</text>
+
+    <!-- Walking Path (Blue dashed line with arrows) -->
+    <path d="M 70 190 L 70 60" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr2)"/>
+    <path d="M 70 60 L 630 60" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr2)"/>
+    <path d="M 630 60 L 630 190" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr2)"/>
+    <path d="M 630 190 L 200 190" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arr2)"/>
+
+    <!-- Inward Orbit around center table -->
+    <path d="M 200 190 L 200 100 L 490 100 L 490 190 L 70 190" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+
+    <!-- Start / Loop Closure Marker -->
+    <circle cx="70" cy="190" r="9" fill="#ef4444"/>
+    <text x="70" y="194" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">S</text>
+    <text x="135" y="212" font-size="10" font-weight="bold" fill="#ef4444">Start &amp; Loop Closure (&gt;3s overlap)</text>
+    
+    <text x="100" y="125" font-size="9" font-weight="bold" fill="#2563eb">Leg 1: Perimeter</text>
+    <text x="530" y="150" font-size="9" font-weight="bold" fill="#059669">Leg 2: Island Orbit</text>
+  </svg>
+</div>
+<h3>3.1 Field Capture Flight-Path (The Perimeter-Loop Pattern)</h3>
+<pre><code>        ┌────────────────── [WALL A] ──────────────────┐
+        │ [Corner 1] ◄──────── (Overlapping) ────────┐ │
+        │    │                                       ▲ │
+        │    │    ┌─────────────────────────────┐    │ │
+  [W    │    ▼    │       Center Furniture      │    │ │  [W
+   A    │   (Loop │       (Pillars, Tables)     │  (Return│ A
+   L    │    In)  │    ┌───────────────────┐    │   Leg) │ L
+   L    │    │    │    │ 360° Island Orbit │    │    │ │  L
+        │    ▼    │    └───────────────────┘    │    │ │
+   D]   │    │    └─────────────────────────────┘    │ │  B]
+        │    ▼                                       │ │
+        │ [Corner 2] ──────── (Loop Closure) ───────► │ │
+        └────────────────── [WALL C] ──────────────────┘
+</code></pre>
+<ol>
+<li><strong>Camera Setup</strong>:</li>
+<li>Resolution: $1080\text{p}$ or $4\text{K}$ at $60\text{ fps}$ (high frame rate reduces shutter motion blur).</li>
+<li>Lock Auto-Exposure and Auto-Focus (AE/AF Lock) to prevent luminance flickering across frames.</li>
+<li>Motion: Smooth walking gait (steady heel-to-toe "ninja walk"), camera held at chest/eye level ($1.4\text{ m} - 1.6\text{ m}$).</li>
+<li><strong>Trajectory Sequence</strong>:</li>
+<li><strong>Outer Perimeter</strong>: Walk along the perimeter walls, keeping the camera angled at approximately $45^\circ$ inward toward the room center.</li>
+<li><strong>Corner Sweeps</strong>: Pause and rotate smoothly at each corner to ensure adjacent walls share visual anchors.</li>
+<li><strong>Island Inward Orbits</strong>: For large center obstacles (tables, displays, partition booths), complete a $360^\circ$ inward facing loop around them.</li>
+<li><strong>Loop Closure</strong>: Always return and overlap the camera path with the exact starting location for $\ge 3\text{ seconds}$ to allow bundle adjustment/pose-graph optimization to cancel accumulated odometry drift.</li>
+</ol>
+<h3>3.2 Automated Ingestion &amp; Quality Control Filter</h3>
+<p>In <code>pipeline/capture/ingest.py</code>, incoming frames pass through an automated gatekeeper:
+* <strong>Laplacian Variance Blurriness Metric</strong>:
+  $$\text{Var}(\Delta I) = \frac{1}{WH} \sum_{x,y} \left( \nabla^2 I(x,y) - \mu_{\nabla^2 I} \right)^2$$
+  Frames with $\text{Var}(\Delta I) &lt; 100.0$ are automatically dropped.
+* <strong>Keyframe Selection by Parallax</strong>: Rather than uniform time sampling, keyframes are kept only when the relative translation $|\Delta t| &gt; 0.15\text{ m}$ or relative rotation $|\Delta \theta| &gt; 8^\circ$.</p>
+<hr />
+<h2>4. Multi-Technology Hybrid 3D Engine</h2>
+<p>The core innovation is synthesizing the four distinct local repositories (<code>monomap</code>, <code>roomsplat</code>, <code>spectra</code>, and <code>lingbot-map</code>) into a unified system:</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                             HYBRID CORE ENGINE                              │
+├──────────────────────┬──────────────────────────────────────────────────────┤
+│ monomap              │ Metric Depth-Anything-V2 + TSDF Volume Surface       │
+│                      │ -&gt; Supplies ground truth metric scale and CAD planes │
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ roomsplat (Brush)    │ GPU-accelerated wgpu 3D Gaussian Splatting           │
+│                      │ -&gt; Generates the 60 FPS photorealistic web twin      │
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ spectra (VGGT-1B)    │ Fast feed-forward 2-view deep geometry transformer   │
+│                      │ -&gt; Instant bounding box initialization &amp; keyframe check│
+├──────────────────────┼──────────────────────────────────────────────────────┤
+│ lingbot-map (GCT)    │ Streaming Geometric Context Transformer SLAM         │
+│                      │ -&gt; Drift-free live streaming point clouds            │
+└──────────────────────┴──────────────────────────────────────────────────────┘
+</code></pre>
+<h3>4.1 Visual Stream: 3D Gaussian Splatting (3DGS)</h3>
+<p>3D Gaussian Splatting represents the scene as millions of 3D ellipsoids parameterized by position $\mu \in \mathbb{R}^3$, covariance matrix $\Sigma$, opacity $\alpha \in [0, 1]$, and view-dependent color via Spherical Harmonics (SH) coefficients:
+$$\Sigma = R S S^T R^T$$
+Where $R$ is a rotation quaternion and $S$ is a 3D scaling vector.</p>
+<ul>
+<li><strong>Why Brush (wgpu) Over Vanilla CUDA</strong>:
+  Standard 3DGS implementations require high-end desktop GPUs with dedicated CUDA toolchains. <strong>Brush</strong> compiles against WebGPU / Vulkan / DirectX 12 natively in Rust, training 200,000+ Gaussians on a standard laptop (RTX 3050 Laptop / 4 GB VRAM) in under 3 minutes.</li>
+<li><strong>Seeding Gaussians from Metric Depth</strong>:
+  Instead of initializing Gaussians from sparse, unreliable COLMAP tie points (which fail on untextured drywall), we back-project every pixel $(u, v)$ with metric depth $d$ and camera intrinsic matrix $K$:
+  $$X_c = d \cdot K^{-1} \begin{bmatrix} u \ v \ 1 \end{bmatrix}, \quad X_w = T_{c \to w} X_c$$
+  This produces dense structural anchors even on featureless white walls.</li>
+</ul>
+<h3>4.2 Geometric Stream: Truncated Signed Distance Function (TSDF)</h3>
+<p>Gaussian splats alone are prone to "floaters" (isolated semi-transparent ellipsoids hovering in mid-air). To prevent these from corrupting the navigation grid, we run Open3D's <code>ScalableTSDFVolume</code>:
+$$D(p) = \frac{\sum_{i=1}^N w_i(p) \cdot \text{clamp}(d_i(p) - z, -\delta, \delta)}{\sum_{i=1}^N w_i(p)}$$
+Where $\delta = 0.04\text{ m}$ is the truncation band. Overlapping depth observations average out sensor noise, generating a solid, watertight surface mesh.</p>
+<hr />
+<h2>5. Spatial Discretization: OctoMap &amp; Occupancy Grid Maps</h2>
+<p>To enable robots and first-person human avatars to navigate without clipping through objects or getting stuck on carpets, the 3D space is discretized into hierarchical volumetric grids.</p>
+<h3>5.1 3D OctoMap (Probabilistic Octree)</h3>
+<p>OctoMap organizes volumetric 3D space into a recursive tree structure where every cubic node divides into 8 sub-voxels.</p>
+<pre><code>                  ┌───────────────┐
+                  │  Root (Level 0)│
+                  └───┬───────┬───┘
+          ┌───────────┘       └───────────┐
+          ▼                               ▼
+    ┌───────────┐                   ┌───────────┐
+    │Sub-Octant1│                   │Sub-Octant2│ ... (Up to 8)
+    └──┬─────┬──┘                   └───────────┘
+       │     └──────────────┐
+       ▼                    ▼
+   [Occupied]             [Free]  (Pruned when children share uniform state)
+</code></pre>
+<h4>Sensor Update Model (Log-Odds Form)</h4>
+<p>For a camera ray starting at sensor position $p_{\text{origin}}$ and terminating at a surface hit $p_{\text{hit}}$:
+1. All voxels traversed along the ray are updated as <strong>Free</strong> with probability $P_{\text{free}} = 0.4$ ($\log\text{-odds} &lt; 0$).
+2. The voxel containing $p_{\text{hit}}$ is updated as <strong>Occupied</strong> with probability $P_{\text{occ}} = 0.85$ ($\log\text{-odds} &gt; 0$).
+3. The voxel state is updated incrementally:
+   $$L(n \mid z_{1:t}) = L(n \mid z_{1:t-1}) + \begin{cases} l_{\text{occ}} &amp; \text{if } n = \text{voxel}(p_{\text{hit}}) \ l_{\text{free}} &amp; \text{if } n \in \text{ray}(p_{\text{origin}}, p_{\text{hit}}) \end{cases}$$
+4. Clamping thresholds $[L_{\min}, L_{\max}]$ prevent certainty saturation, ensuring dynamic obstacles (people walking by during capture) are cleared when later rays pass through.</p>
+
+<div class="diagram-box">
+  <div class="diagram-title">Figure 3: Geometric Height Bandpass Slicing for Non-Colliding Costmap Extraction</div>
+  <svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#f8fafc; border-radius:8px; border:1px solid #cbd5e1;">
+    <!-- Ceiling line -->
+    <line x1="50" y1="30" x2="650" y2="30" stroke="#64748b" stroke-width="2" stroke-dasharray="4,4"/>
+    <text x="560" y="24" font-size="10" fill="#64748b">Ceiling / Lighting (Ignored)</text>
+
+    <!-- h_max line -->
+    <line x1="50" y1="60" x2="650" y2="60" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="520" y="55" font-size="10" font-weight="bold" fill="#dc2626">h_max = 1.80 m (Overhead Cutoff)</text>
+
+    <!-- Obstacle Slicing Zone -->
+    <rect x="50" y="60" width="600" height="90" fill="#fee2e2" opacity="0.6"/>
+    
+    <!-- Obstacles inside zone -->
+    <rect x="120" y="90" width="100" height="60" fill="#b91c1c" rx="3"/>
+    <text x="170" y="125" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">Desk / Table</text>
+
+    <rect x="320" y="70" width="60" height="80" fill="#b91c1c" rx="3"/>
+    <text x="350" y="115" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">Chair</text>
+
+    <rect x="480" y="60" width="40" height="90" fill="#b91c1c" rx="3"/>
+    <text x="500" y="110" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">Pillar</text>
+
+    <!-- h_min line -->
+    <line x1="50" y1="150" x2="650" y2="150" stroke="#d97706" stroke-width="1.5"/>
+    <text x="510" y="145" font-size="10" font-weight="bold" fill="#d97706">h_min = 0.08 m (Threshold Cutoff)</text>
+
+    <!-- Carpet / Cable zone -->
+    <rect x="220" y="160" width="120" height="10" fill="#fcd34d" rx="2"/>
+    <text x="280" y="168" font-size="8" fill="#78350f" text-anchor="middle">Carpet / Cables (Ignored)</text>
+
+    <!-- Floor line -->
+    <line x1="50" y1="175" x2="650" y2="175" stroke="#059669" stroke-width="3"/>
+    <text x="520" y="190" font-size="10" font-weight="bold" fill="#059669">Floor Datum: y = 0.00 m (RANSAC)</text>
+  </svg>
+</div>
+<h3>5.2 RANSAC Floor Plane Extraction &amp; Height Slicing</h3>
+<p>In <code>pipeline/building/navgrid.py</code> and <code>monomap/src/occupancy.py</code>:
+1. <strong>Floor Detection</strong>: RANSAC fits a plane equation $ax + by + cz + d = 0$ to the lowest dense point clusters.
+2. <strong>Gravity Alignment</strong>: The coordinate frame is rotated so the floor normal aligns with the $+Y$ axis (Three.js standard), and translated so the floor level is exactly $y = 0.00\text{ m}$.
+3. <strong>Bandpass Slicing</strong>:
+   <code>Ceiling (Overhead clearance)       ──────────────────────────────
+                                       ▲
+                                       │ Ignore (Lamps, ceiling beams)
+                                       ▼
+   Obstacle Slicing Band               ┌────────────────────────────┐  h_max = 1.80 m
+   (Walls, Desks, Monitors, Chairs)    │   SOLID COLLISION REGION   │
+                                       └────────────────────────────┘  h_min = 0.08 m
+                                       ▲
+                                       │ Ignore (Carpets, door sills, cords)
+   Floor Plane (Walkable Surface)     ──────────────────────────────  y = 0.00 m</code>
+   Points between $h_{\min} = 0.08\text{ m}$ and $h_{\max} = 1.80\text{ m}$ are projected into the 2D plane.</p>
+<h3>5.3 2D Occupancy Grid Map (<code>navgrid.json</code> / ROS Costmap)</h3>
+<p>The projected 2D map is stored in a discrete grid with cell resolution $s = 0.05\text{ m}$:
+* <strong>State 0 (Free Space)</strong>: Known traversed ground plane.
+* <strong>State 1 (Blocked Obstacle)</strong>: Wall, pillar, chair leg, cabinet.
+* <strong>State 2 (Unknown)</strong>: Unobserved areas outside the room boundary.</p>
+<p>To make transmission instant across mobile web clients, <code>navgrid.json</code> is encoded using <strong>Run-Length-Encoding (RLE)</strong>:</p>
+<pre><code class="language-json">{
+  &quot;cellSize&quot;: 0.05,
+  &quot;origin&quot;: [-6.25, -4.10],
+  &quot;width&quot;: 250,
+  &quot;height&quot;: 180,
+  &quot;floorY&quot;: 0.0,
+  &quot;encoding&quot;: &quot;rle&quot;,
+  &quot;data&quot;: [[0, 1420], [1, 15], [0, 85], [1, 20]]
+}
+</code></pre>
+<hr />
+<h2>6. Navigation, Routing &amp; Semantic POI Engine</h2>
+<h3>6.1 Obstacle-Aware A* Pathfinding with Inflation Radius</h3>
+<p>To prevent path trajectories from shaving sharp corners or brushing against walls, obstacles are dilated by an <strong>avatar/robot clearance radius</strong> $r_{\text{clear}} = 0.30\text{ m}$ (6 grid cells at $0.05\text{ m}$ resolution):</p>
+<pre><code>Raw Obstacle Cell [X] ──&gt; Dilate by Radius r ──&gt; [ # # # ]  Cost = ∞ (Lethal Obstacle)
+                                                [ # X # ]  Cost = High (Buffer Zone)
+                                                [ # # # ]  Cost = Low (Preferred Path)
+</code></pre>
+<p>The A* heuristic incorporates both Euclidean distance and clearance penalties:
+$$f(n) = g(n) + h(n) + w_{\text{clear}} \cdot C_{\text{proximity}}(n)$$</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    actor User as Remote User / Visitor
+    participant UI as Search UI &amp; Floorplan
+    participant Engine as A* Routing Engine
+    participant Splat as 3DGS Scene Canvas
+    participant Camera as Virtual Camera / Avatar
+
+    User-&gt;&gt;UI: Types &quot;Reception&quot; or clicks Room B
+    UI-&gt;&gt;Engine: RequestRoute(Start: [x1, z1], Goal: [x2, z2])
+    Engine-&gt;&gt;Engine: Dilate Obstacles on navgrid.json
+    Engine-&gt;&gt;Engine: Compute Shortest Non-Colliding A* Waypoints
+    Engine-&gt;&gt;Engine: Fit Catmull-Rom Spline Curve
+    Engine--&gt;&gt;UI: Return Smooth Waypoints Array
+    UI-&gt;&gt;Splat: Render Animated Floor Ribbon / Breadcrumbs
+    UI-&gt;&gt;Camera: Smoothly Yaw Towards Path Direction
+    User-&gt;&gt;Camera: Pushes Left Joystick (MOVE)
+    Camera-&gt;&gt;Camera: Enforce Capsule Collision against Navgrid (No Wall Clipping)
+</code></pre>
+<h3>6.2 Open-Vocabulary 3D Semantic Labeling (OWLv2)</h3>
+<p>In <code>pipeline/labeling/run.py</code>:
+1. Every $N$-th capture keyframe runs through <strong>OWLv2</strong> (Open-Vocabulary Object Detector) with zero-shot natural language prompts:
+   <code>["office chair", "meeting table", "computer monitor", "whiteboard", "fire extinguisher", "water cooler", "doorway"]</code>.
+2. Detected 2D bounding boxes and segmentation masks are unprojected into 3D using the metric depth maps.
+3. Multi-view detections are clustered in 3D Euclidean space via DBSCAN ($\epsilon = 0.35\text{ m}$).
+4. The centroid and 3D oriented bounding box (OBB) are written to <code>labels.json</code>:
+   <code>json
+   {
+     "id": "poi-042",
+     "label": "Coffee Machine",
+     "category": "amenity",
+     "score": 0.88,
+     "center": [2.45, 0.95, -1.20],
+     "bbox": {"min": [2.15, 0.65, -1.50], "max": [2.75, 1.25, -0.90]},
+     "thumbnail": "thumbs/poi-042.jpg"
+   }</code></p>
+<hr />
+<h2>7. Zero-Install Web &amp; Mobile Spatial Twin</h2>
+<p>The user-facing client in <code>web/</code> requires no build step, bundling, or app store installation. It runs directly inside Chrome, Safari, Edge, and mobile browsers using standard ES modules.</p>
+<h3>7.1 Input &amp; Controller Architecture</h3>
+<pre><code>┌────────────────────────────────────────────────────────────────────────┐
+│                        UNIFIED INPUT CONTROLLER                        │
+├─────────────────────────┬────────────────────────┬─────────────────────┤
+│ Desktop (WASD + Mouse)  │ Mobile Virtual Sticks  │ Gamepad / Physical  │
+├─────────────────────────┼────────────────────────┼─────────────────────┤
+│ W/S: Forward/Backward   │ Left Stick: Move/Slide │ Left Stick: Move    │
+│ A/D: Strafe Left/Right  │ Outer Ring: Sprint     │ Right Stick: Look   │
+│ Mouse Drag: Look/Pitch  │ Right Stick: Look/Yaw  │ Trigger: Sprint     │
+└─────────────────────────┴────────────────────────┴─────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│                        CAPSULE COLLIDER ENGINE                         │
+│ Height: 1.70 m | Radius: 0.30 m | Continuous Slide against navgrid.json│
+└────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>7.2 On-Site Augmented Reality (AR) Mode (Round 3 &amp; Bonus)</h3>
+<p>To achieve the Juspay hiring incentive and excel in Round 3 at IIT Bombay:
+* Built on the standard <strong>WebXR Device API</strong> (<code>navigator.xr.requestSession('immersive-ar')</code>).
+* The mobile camera feed feeds real-time Visual Inertial Odometry (VIO) through the browser.
+* The digital twin's A* path waypoints are anchored in real physical space using WebXR hit testing.
+* Animated directional 3D arrows float $0.2\text{ m}$ above the floor, guiding the visitor turn-by-turn through physical corridors.</p>
+<hr />
+<h2>8. Roadmap &amp; Technical Abstract Blueprint for Round 1</h2>
+<h3>Milestones for Submission (Target: 31st October 2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Target Date</th>
+<th>Status</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capture &amp; Dataset Prep</strong></td>
+<td>Oct 27</td>
+<td>Ready</td>
+<td>SOP multi-room video recording with PoseCam ARCore fallback</td>
+</tr>
+<tr>
+<td><strong>Hybrid Pipeline Execution</strong></td>
+<td>Oct 28</td>
+<td>Ready</td>
+<td>Generate <code>scene.ply</code> (Brush) + <code>navgrid.json</code> (TSDF/occupancy)</td>
+</tr>
+<tr>
+<td><strong>Free-Roaming Web Validation</strong></td>
+<td>Oct 29</td>
+<td>Ready</td>
+<td>Test WASD and Dual Joysticks on mobile &amp; desktop at 60 FPS</td>
+</tr>
+<tr>
+<td><strong>5-Page Technical Abstract PDF</strong></td>
+<td>Oct 30</td>
+<td>Drafting</td>
+<td>Compile System Architecture, Math formulas, SOP figures</td>
+</tr>
+<tr>
+<td><strong>Demo Video Production</strong></td>
+<td>Oct 30</td>
+<td>Planned</td>
+<td>3–5 minute screencast: capture SOP -&gt; 3D model -&gt; web roaming</td>
+</tr>
+<tr>
+<td><strong>Drive Submission Packaging</strong></td>
+<td>Oct 31</td>
+<td>Final</td>
+<td>Public Google Drive link with <code>Master_Submission.pdf</code> + Code</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. Quick-Reference CLI Command Cheat-Sheet</h2>
+<p>All operations can be executed locally from PowerShell or bash:</p>
+<pre><code class="language-powershell"># 1. Navigate to Namma Space repository
+cd &quot;C:\Users\Atharv\Desktop\namma-space&quot;
+
+# 2. Ingest handheld video &amp; compute scale-consistent metric depth
+python -m pipeline.capture.ingest &quot;data\my_room.mp4&quot; --out &quot;data\captures\room1&quot;
+
+# 3. Train 3D Gaussian Splat with Brush (GPU wgpu) &amp; align floor plane (y=0)
+python -m pipeline.recon.build_scene &quot;data\captures\room1&quot; --id room1 --trainer brush
+
+# 4. Generate 2D Navgrid, Floorplan PNG, and OctoMap Volumetric Slices
+python -m pipeline.building.navgrid &quot;web\scenes\room1&quot;
+
+# 5. Run Open-Vocabulary Semantic Object Labeling (OWLv2)
+python -m pipeline.labeling.run &quot;data\captures\room1&quot; --scene &quot;web\scenes\room1&quot;
+
+# 6. Launch the Zero-Install Web Digital Twin
+python -m http.server 8000 --directory web
+# Open browser at: http://localhost:8000
+</code></pre>
+</body>
+</html>
