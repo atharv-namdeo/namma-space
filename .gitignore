@@ -48,3 +48,9 @@ __pycache__/
 web/scenes/*/scene.v*.ply
 *.ply.tmp
 .claude/
+
+# raw phone captures (RGB/depth of real rooms) and heavy reconstructed point clouds stay local
+data/captures/
+web/scenes/room_*/*.ply
+web/scenes/cliproom/scene_clean.ply
+test-results/
